@@ -4,7 +4,9 @@ Fliai plans trips with a team of AI agents. You type a request such as *"Lahore 
 
 It is built with **LangGraph** for the agent workflow, **MCP servers** for the data sources, a **FastAPI** backend and a **React** frontend.
 
-> 🎥 **Demo video:** _coming soon_
+## Demo
+
+https://github.com/user-attachments/assets/d2f24152-cb7d-4ef0-8e58-f1db57c11cd1
 
 ---
 
