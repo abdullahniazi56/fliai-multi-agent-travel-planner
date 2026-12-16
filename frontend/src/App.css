@@ -1096,6 +1096,7 @@ input:focus-visible {
 .results-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: start;   /* each column keeps its own height, no stretched empty cards */
   gap: 15px;
 }
 
@@ -1323,6 +1324,52 @@ input:focus-visible {
 /* Markdown wale cards: lines Markdown khud sambhalta hai */
 .result-text.markdown {
   white-space: normal;
+  text-align: left;
+}
+
+/* Keep Markdown headings small: index.css sets h1 to 56px for the whole page */
+.result-text.markdown h1,
+.result-text.markdown h2,
+.result-text.markdown h3,
+.result-text.markdown h4 {
+  margin: 16px 0 6px;
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
+.result-text.markdown h1 { font-size: 17px; }
+.result-text.markdown h2 { font-size: 15px; }
+.result-text.markdown h3,
+.result-text.markdown h4 { font-size: 13px; }
+
+.result-text.markdown p {
+  margin: 6px 0;
+}
+
+.result-text.markdown ul,
+.result-text.markdown ol {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+.result-text.markdown li {
+  margin: 4px 0;
+}
+
+.result-text.markdown strong {
+  color: var(--text);
+}
+
+.result-text.markdown a {
+  color: var(--blue);
+}
+
+.result-text.markdown hr {
+  margin: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
 }
 
 .result-text.markdown table {
@@ -1330,14 +1377,18 @@ input:focus-visible {
   overflow-x: auto;
   border-collapse: collapse;
   margin: 10px 0;
+  font-size: 11.5px;
+  line-height: 1.6;
 }
 
 .result-text.markdown th,
 .result-text.markdown td {
+  min-width: 90px;
   border: 1px solid rgba(128, 128, 128, 0.35);
-  padding: 4px 8px;
+  padding: 5px 9px;
   text-align: left;
   vertical-align: top;
+  overflow-wrap: normal;   /* don't split words letter by letter inside cells */
 }
 
 .bottom-note {

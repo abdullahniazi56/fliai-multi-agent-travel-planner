@@ -6,7 +6,6 @@ and exposes their tools as plain async functions for the agents.
 
 import os
 import sys
-import json
 
 from dotenv import load_dotenv
 from langchain_mcp_adapters.client import MultiServerMCPClient

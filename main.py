@@ -11,6 +11,7 @@ A request blocked by the guardrail ends right after the guardrail node.
 
 from dotenv import load_dotenv
 import os
+import re
 import json
 import operator
 import psycopg
@@ -307,9 +308,13 @@ def hotel_agent(state: TravelState):
         lines = []
 
         for item in data.get("results", [])[:5]:
-            title = item.get("title", "Hotel")
+            # Strip brackets from the title so the Markdown link doesn't break
+            title = re.sub(r"[\[\]]", "", item.get("title", "Hotel"))
             url = item.get("url", "")
-            content = item.get("content", "").replace("\n", " ")[:200]
+            # Web snippets contain their own Markdown (#, |, *); remove it so a snippet
+            # can't turn into a huge heading or a broken table inside the list
+            content = re.sub(r"[#*_`>|\[\]]", " ", item.get("content", ""))
+            content = " ".join(content.split())[:200]
 
             lines.append(f"- **[{title}]({url})**")
             lines.append(f"  {content}...")

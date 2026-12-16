@@ -68,6 +68,9 @@ function App() {
     setNotice("");
     setResults(null);
 
+    // Loading, results and errors all appear in the Travel Studio section below
+    document.querySelector(".travel-section")?.scrollIntoView({ behavior: "smooth" });
+
     try {
       const response = await fetch(`${API_URL}/api/plan`, {
         method: "POST",
